@@ -110,3 +110,6 @@ Tradeタブでは取り引きをする処理を記入します。
 TradeInfo Info;
 ChartData Chart;
 ```
+
+## C#プログラミング講座
+### 
