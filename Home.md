@@ -9,9 +9,11 @@ bitWireでdragon88spirit@gmail.comに恵んでください。
 そうしたらエリートフライヤーの管理もできなくなってしまいます(脅迫w)
 (bitWireはbitFlyerで他口座に手数料無料&即時送金するサービスです)
 
-
 ## ダウンロード
 [ここ](https://note.mu/unique_ptr/n/n891e5e2677b2)で利用規約に同意した上でダウンロードしてください。
+
+## サポート
+不具合などありましたらTwitterにて、エリートフライヤーに関するツイートにリプライしてください。
 
 ## 準備
 1. "Microsoft .NET Framework 4.6.2.exe"をインストールしてください。 
