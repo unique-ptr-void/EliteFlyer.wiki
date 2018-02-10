@@ -18,19 +18,28 @@
 ```C#
 class TradeInfo
 {
+    // 現在時刻
+    public DateTime Date;
+    // 資産情報
     public AssetRecord Asset;
-    public DateTime;
+    // 約定データ
     public List<Ticker> Tickers;
+    // 板の状態
     public BoardState BoardState;
 }
 
 struct AssetRecord
 {
+    // 更新された日時
     public DateTime Timestamp;
+    // ポジション(空売りだとマイナス, BTC)
     public double Position;
+    // 現在の利益額(JPY)
     public double Profit;
+    // 累計取り引き数量(BTC)
     public double TotalBuySize;
     public double TotalSellSize;
+    // 累計取り引き金額(JPY)
     public double TotalBuyPrice;
     public double TotalSellPrice;
 }
@@ -43,26 +52,53 @@ class BoardState
 
 class Ticker
 {
+    // 取り引き日時
     public DateTime Timestamp;
-    public int Id;
+    // 価格(JPY)
     public double Price;
+    // 数量(BTC)
     public double Size;
-    public string BuyOrderAcceptanceId;
-    public string SellOrderAcceptanceId;
+    // trueでTakerが買い, falseでTakerが売り
     public bool SideBool;
+}
+
+enum MarkerType
+{
+    BuyOrder, SellOrder, BuyExecuted, SellExecuted, Expired
+}
+
+enum LineType
+{
+   Ask, Bid, Profit, Position
 }
 
 class ChartData
 {
+    // チャート領域を作成する
     public void AddArea(double Height);
+
+    // ポイントシリーズを作成する
+    // @YAxisIndex 何番目のチャート領域に追加するか
+    // @Type 指定すると所定の情報が自動でプロットされます。
+    // AddPointValueでプロットする情報を自ら指定したいときは、nullを指定してください。
     public void AddPointSeries(string Title, Color Color, Shape Shape, int YAxisIndex, MarkerType? Type);
+
+    // ラインシリーズを作成する
+    // @YAxisIndex 何番目のチャート領域に追加するか
+    // @Type 指定すると所定の情報が自動でプロットされます。
+    // AddLineValueでプロットする情報を自ら指定したいときは、nullを指定してください。
     public void AddLineSeries(string Title, Color Color, int YAxisIndex, LineType? Type);
-    public void AddLineValue(string SeriesTitle, DateTime Date, double Value);
+
+    // ポイントシリーズに値を追加する
     public void AddPointValue(string SeriesTitle, DateTime Date, double Value);
+
+    // ラインシリーズに値を追加する
+    public void AddLineValue(string SeriesTitle, DateTime Date, double Value);
 }
 ```
 ### Initialize
 Initializeタブでは、初期化処理を記入します。
+ChartDataのAddAreaやAddPointSeries、AddLineSeriesはここで行ってください。
 以下の変数が使用できます
 ```C#
 ChartData Chart;
