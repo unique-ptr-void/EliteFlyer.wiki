@@ -108,6 +108,11 @@ enum LineType
    Ask, Bid, Profit, Position
 }
 
+enum Shape
+{
+    Rectangle, Triangle, Circle, Cross
+}
+
 class ChartData
 {
     // チャート領域を作成する
