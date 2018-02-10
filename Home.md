@@ -127,9 +127,35 @@ C#には配列らしきものが3つあります。
 * Count関数(注:プロパティではありません)で要素数が参照できます。
 
 ### 配列操作
-####
+#### 配列から特定のパラメータを抽出
 ```C#
-List<Ticker> Tickers;
+IEnumerable<Ticker> Tickers;
 Tickers.Select(x => x.Price)
 // =IEnumerable<double>
+```
+#### 配列で条件を満たした要素を抽出
+```C#
+IEnumerable<Ticker> Tickers;
+Tickers.Where(x => x.SideBool)
+// =IEnumerable<Ticker>
+```
+#### 配列の数学関数
+```C#
+IEnumerable<double> Prices;
+Prices.Sum(); // 合計
+Prices.Averahe(); // 平均
+Prices.Min(); // 最小
+Prices.Max(); // 最大
+Prices.StandardDeviation(); // 標準偏差
+```
+### 配列応用
+```C#
+// 買いの価格の平均
+Info.Tickers.Where(x => x.SideBool).Select(x => x.Price).Average();
+// 価格の中央の40%の平均値		
+var Prices = Info.Tickers.Select(x => x.Price);
+var Max = Prices.Max(); 
+var Min = Prices.Min(); 
+var Range = Max - Min;
+Prices.Where(x => x < Max - Range * 0.3 &&  x > Min + Range * 0.3).Average();
 ```
