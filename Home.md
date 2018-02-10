@@ -16,6 +16,33 @@
 ## ロジック作成
 クラスはそれぞれ以下のように定義されています。
 ```C#
+enum OrderType
+{
+    MARKET,
+    LIMIT
+}
+
+// 取り引き情報
+// LimitとありますがMarketもできます。
+class LimitOrder
+{
+    // trueで買い、falseで売り
+    public bool Side;
+    // 指値の場合は指定してください。
+    public double Price;
+    // 取り引き数量(BTC)
+    public double Size;
+    // 指値が無効になるまでの時間(分)
+    public int MinuteToExpire;
+    // 注文時刻、Info.Dateを代入してください。
+    public DateTime OrderDate;
+    // 注文の種類
+    public OrderType OrderType;
+    // trueを指定すると取り引きする代わりに全ての注文をキャンセルします。
+    // trueを指定する場合は他のパラメータは指定しないでください。
+    public bool CancelAllOrders;
+}
+
 class TradeInfo
 {
     // 現在時刻
@@ -105,6 +132,8 @@ ChartData Chart;
 ```
 ### Trade
 Tradeタブでは取り引きをする処理を記入します。
+戻り値としてLimitOrder[]を返してください。
+戻り値にnullを指定すると何も取り引きしません。
 以下の変数が使用できます。
 ```C#
 TradeInfo Info;
