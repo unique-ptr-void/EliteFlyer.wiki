@@ -10,7 +10,7 @@
 ## ロジック作成
 クラスはそれぞれ以下のように定義されています。
 ```C#
-lass TradeInfo
+class TradeInfo
 {
     public AssetRecord Asset;
     public DateTime;
@@ -55,16 +55,12 @@ class ChartData
     public void AddPointValue(string SeriesTitle, DateTime Date, double Value);
 }
 ```
-
-```
-
 ### Initialize
 Initializeタブでは、初期化処理を記入します。
 以下の変数が使用できます
 ```C#
 ChartData Chart;
 ```
-
 ### Trade
 Tradeタブでは取り引きをする処理を記入します。
 以下の変数が使用できます。
