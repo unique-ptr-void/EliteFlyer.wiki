@@ -1,5 +1,11 @@
 # エリートフライヤーの使い方
 
+## 寄付
+寄付してくださると嬉しいです。
+BTC:1Fp6U1ffUcwpahArB6XnQFhbwMR8qF5Gwr
+ETH:0xC809C22628C6d1d43A145737d1481E6476BC83C1
+BCH:qz38nhav3y820ekrtjzhr8mgauura9h46sr5rln5zn
+
 ## ダウンロード
 [ここ](https://note.mu/unique_ptr/n/n891e5e2677b2)で利用規約に同意した上でダウンロードしてください。
 
