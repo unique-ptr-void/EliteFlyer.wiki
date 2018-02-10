@@ -1,7 +1,7 @@
 # エリートフライヤーの使い方
 
 ## 寄付
-bitWireでdragon77shopping@gmail.comに恵んでください。
+bitWireでdragon88spirit@gmail.comに恵んでください。
 (bitWireはbitFlyerで他口座に手数料無料&即時送金するサービスです)
 金がありません...orz
 
