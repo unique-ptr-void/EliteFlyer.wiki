@@ -9,10 +9,12 @@
 
 ## ロジック作成
 Tradeタブでは取り引きをする処理を記入します。
-`public class TradeInfo
+```C#
+public class TradeInfo
 {
     public AssetRecord Asset { get; set; }
     public DateTime Date { get; set; }
     public List<Ticker> Tickers { get; set; }
     public BoardState BoardState { get; set; }
-}`
+}
+```
