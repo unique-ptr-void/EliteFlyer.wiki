@@ -112,4 +112,10 @@ ChartData Chart;
 ```
 
 ## C#プログラミング講座
-### 
+#### 配列操作
+
+```C#
+List<Ticker> Tickers;
+Tickers.Select(x => x.Price)
+// =IEnumerable<double>
+```
