@@ -18,6 +18,7 @@ bitWireでdragon88spirit@gmail.comに恵んでください。
 ## 準備
 1. "Microsoft .NET Framework 4.6.2.exe"をインストールしてください。 
 2. "BitFlyerApi.txt"ファイルの1行目にbitFlyerのAPI-Key、2行目にAPI-Secretを入力してください。
+(バックテストのみならAPIの登録は不要です。)
 
 ## 使用方法
 ![](https://pbs.twimg.com/media/DVsA1YLUMAAuGI-.jpg)
