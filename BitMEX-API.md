@@ -38,8 +38,8 @@ wss://www.bitmex.com/realtime?subscribe=orderBook10,orderBook:XBTUSD
     {
         "symbol": "sorted"
     }, 
-    "data": [    
-    	[
+    "data": [
+    	{
             "asks": [
                 [
                     10758, 
