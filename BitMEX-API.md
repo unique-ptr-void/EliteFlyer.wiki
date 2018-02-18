@@ -3,7 +3,6 @@
 ```
 wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
 ```
-XBTUSD
 ## orderBookL2
 完全なレベル 2 のオーダーブック
 ```JSON
