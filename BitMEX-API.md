@@ -1,5 +1,5 @@
 # BitMEX WebSocket API
-https://www.bitmex.com/app/wsAPI
+本家のドキュメントは[ここ](https://www.bitmex.com/app/wsAPI)にあります。
 以下のようなURIに接続すると、メッセージが得られます。subscribeの部分を変更して各種情報を取得できます。orderBookで板を選択できますが、有効なのはorderBookL2やorderBook10のみで、その他は全ての板の情報が返ってきます。以下のメッセージの例では、冗長になるのでXBTUSDの部分以外は切り取っていますが、実際は全ての板の情報の配列が入っています。
 ```
 wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
