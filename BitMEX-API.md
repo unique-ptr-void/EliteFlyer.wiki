@@ -1,9 +1,11 @@
-## URI
+# BitMEX WebSocket API
+以下のようなURIに接続すると、メッセージが得られます。subscribeの部分を変更して各種情報を取得できます。orderBookで板を選択できますが、有効なのはorderBookL2やorderBook10のみで、その他は全ての板の情報が返ってきます。以下のメッセージの例では、冗長になるのでXBTUSDの部分以外は切り取っていますが、実際は全ての板の情報の配列が入っています。
 ```
 wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
 ```
-
-## Message
+XBTUSD
+## orderBookL2
+完全なレベル 2 のオーダーブック
 ```JSON
 {
     "action": "update", 
@@ -25,12 +27,9 @@ wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
 }
 ```
 
-## URI
-```JSON
-wss://www.bitmex.com/realtime?subscribe=orderBook10,orderBook:XBTUSD
-```
-
-## Message
+## orderBook10
+旧式な完全ブックプッシュを使用する上位 10 レベル。
+orderBookL2より送信データは多くなります。 将来、orderBook10 はスロットル(抑制) される可能性があるため、レイテンシに敏感なアプリケーションでは orderBookL2 を使用してください。 
 ```JSON
 {
     "action": "partial", 
@@ -83,12 +82,8 @@ wss://www.bitmex.com/realtime?subscribe=orderBook10,orderBook:XBTUSD
 }
 ```
 
-## URI
-```
-wss://www.bitmex.com/realtime?subscribe=instrument,orderBook:XBTUSD
-```
-
-## Message
+## instrument
+取引高やビッド/アスクなどの商品最新情報
 ```JSON
 {
     "action": "partial", 
@@ -193,5 +188,41 @@ wss://www.bitmex.com/realtime?subscribe=instrument,orderBook:XBTUSD
             "vwap": 10744.6008
         }
     ]
+}
+```
+
+## quote
+ブックの上位レベル
+```JSON
+{
+    "action": "partial", 
+    "attributes": {
+        "symbol": "grouped", 
+        "timestamp": "sorted"
+    }, 
+    "data": [
+        {
+            "askPrice": 10823, 
+            "askSize": 179248, 
+            "bidPrice": 10821, 
+            "bidSize": 2139, 
+            "symbol": "XBTUSD", 
+            "timestamp": "2018-02-18T14:33:45.898Z"
+        }
+    ], 
+    "filter": {}, 
+    "foreignKeys": {
+        "symbol": "instrument"
+    }, 
+    "keys": [], 
+    "table": "quote", 
+    "types": {
+        "askPrice": "float", 
+        "askSize": "long", 
+        "bidPrice": "float", 
+        "bidSize": "long", 
+        "symbol": "symbol", 
+        "timestamp": "timestamp"
+    }
 }
 ```
