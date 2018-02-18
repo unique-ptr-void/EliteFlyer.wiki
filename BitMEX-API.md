@@ -1,3 +1,36 @@
+## URI
+```
+wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
+```
+
+## Message
+```JSON
+{
+    "action": "update", 
+    "data": [
+        {
+            "id": 8798921750, 
+            "side": "Sell", 
+            "size": 51, 
+            "symbol": "XBTUSD"
+        }, 
+        {
+            "id": 8798921800, 
+            "side": "Sell", 
+            "size": 193420, 
+            "symbol": "XBTUSD"
+        }
+    ], 
+    "table": "orderBookL2"
+}
+```
+
+## URI
+```
+wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
+```
+
+## Message
 ```JSON
 {
     "action": "partial", 
