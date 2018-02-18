@@ -1,4 +1,4 @@
-JSON`
+```JSON
 {
     "action": "partial", 
     "attributes": {}, 
@@ -102,4 +102,4 @@ JSON`
             "vwap": 10744.6008
         }, 
 }
-`
+```
