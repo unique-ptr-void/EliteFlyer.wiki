@@ -1,4 +1,5 @@
 # BitMEX WebSocket API
+https://www.bitmex.com/app/wsAPI
 以下のようなURIに接続すると、メッセージが得られます。subscribeの部分を変更して各種情報を取得できます。orderBookで板を選択できますが、有効なのはorderBookL2やorderBook10のみで、その他は全ての板の情報が返ってきます。以下のメッセージの例では、冗長になるのでXBTUSDの部分以外は切り取っていますが、実際は全ての板の情報の配列が入っています。
 ```
 wss://www.bitmex.com/realtime?subscribe=orderBookL2,orderBook:XBTUSD
@@ -222,6 +223,50 @@ orderBookL2より送信データは多くなります。 将来、orderBook10 �
         "bidSize": "long", 
         "symbol": "symbol", 
         "timestamp": "timestamp"
+    }
+}
+```
+
+## trade
+```JSON
+{
+    "action": "partial", 
+    "attributes": {
+        "symbol": "grouped", 
+        "timestamp": "sorted"
+    }, 
+    "data": [
+        {
+            "foreignNotional": 5000, 
+            "grossValue": 46400000, 
+            "homeNotional": 0.464, 
+            "price": 10775.5, 
+            "side": "Buy", 
+            "size": 5000, 
+            "symbol": "XBTUSD", 
+            "tickDirection": "ZeroPlusTick", 
+            "timestamp": "2018-02-18T14:43:35.252Z", 
+            "trdMatchID": "b9692bba-13a9-9d18-f924-6ad140d25c92"
+        }
+    ], 
+    "filter": {}, 
+    "foreignKeys": {
+        "side": "side", 
+        "symbol": "instrument"
+    }, 
+    "keys": [], 
+    "table": "trade", 
+    "types": {
+        "foreignNotional": "float", 
+        "grossValue": "long", 
+        "homeNotional": "float", 
+        "price": "float", 
+        "side": "symbol", 
+        "size": "long", 
+        "symbol": "symbol", 
+        "tickDirection": "symbol", 
+        "timestamp": "timestamp", 
+        "trdMatchID": "guid"
     }
 }
 ```
