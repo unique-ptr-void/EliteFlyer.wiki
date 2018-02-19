@@ -804,7 +804,177 @@ https://lightning.bitflyer.jp/api/trade/getMyCommission
     "product_code": "FX_BTC_JPY"
 }
 ```
-## 証拠金状況
+
+## ティッカー情報
+```
+https://lightning.bitflyer.jp/api/trade/ticker?product_code=FX_BTC_JPY&offset_seconds=300&v=1
+```
+```JSON
+{
+    "board": null, 
+    "price_disparity": 0.0, 
+    "product_code": "FX_BTC_JPY", 
+    "sfd_range": 0.0, 
+    "tick_id": 9191093, 
+    "ticker": {
+        "LTP": 1300503.0, 
+        "best_ask": 1300503.0, 
+        "best_ask_size": 0.269, 
+        "best_bid": 1300300.0, 
+        "best_bid_size": 2.5, 
+        "health": null, 
+        "market_ask_volume": 0.0, 
+        "market_bid_volume": 0.0, 
+        "total_ask_depth": 7189.15069458, 
+        "total_bid_depth": 7676.85224735, 
+        "trade_initiated_side": null, 
+        "traded_vol": 0.0, 
+        "trading_state": "OPEN", 
+        "volume": 218089.43501179
+    }, 
+    "ticker_type": "UPDATE", 
+    "timestamp": "2018-02-19T13:34:33.727"
+}
+```
+## 各通貨の価格
+```
+https://lightning.bitflyer.jp/api/market/prices?account_id=BF**-****-****-**&lang=ja&v=1
+```
+```JSON
+{
+    "data": [
+        {
+            "main_currency": "BTC", 
+            "product_code": "BTC_JPY", 
+            "rate": 1175239.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "BTC", 
+            "product_code": "FX_BTC_JPY", 
+            "rate": 1304028.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "ETH", 
+            "product_code": "ETH_BTC", 
+            "rate": 0.08635, 
+            "sub_currency": "BTC"
+        }, 
+        {
+            "main_currency": "BCH", 
+            "product_code": "BCH_BTC", 
+            "rate": 0.1395, 
+            "sub_currency": "BTC"
+        }, 
+        {
+            "main_currency": "BTC", 
+            "product_code": "BTC_USD", 
+            "rate": 10915.2, 
+            "sub_currency": "USD"
+        }, 
+        {
+            "main_currency": "BTC", 
+            "product_code": "BTC_EUR", 
+            "rate": 8886.34, 
+            "sub_currency": "EUR"
+        }, 
+        {
+            "main_currency": "BTC", 
+            "product_code": "BTCJPY23FEB2018", 
+            "rate": 1176730.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "BTC", 
+            "product_code": "BTCJPY02MAR2018", 
+            "rate": 1173000.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "ETH", 
+            "product_code": "ETH_JPY", 
+            "rate": 101481.88765, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "ETC", 
+            "product_code": "ETC_JPY", 
+            "rate": 3851.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "LTC", 
+            "product_code": "LTC_JPY", 
+            "rate": 24919.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "BCH", 
+            "product_code": "BCH_JPY", 
+            "rate": 170387.0, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "MONA", 
+            "product_code": "MONA_JPY", 
+            "rate": 677.341, 
+            "sub_currency": "JPY"
+        }, 
+        {
+            "main_currency": "LSK", 
+            "product_code": "LSK_JPY", 
+            "rate": 3419.0, 
+            "sub_currency": "JPY"
+        }
+    ], 
+    "error_message": null, 
+    "status": 0
+}
+```
+
+## 自分の指値
+```
+https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
+```
+```JSON
+[
+    {
+        "OrderStateForGUI": null, 
+        "account_id": "BF**-****-****-**", 
+        "average_price": 0.0, 
+        "cancel_size": 0.0, 
+        "executed_size": 0.0, 
+        "expire_date": "0001-01-01T00:00:00", 
+        "max_commission": 0.0, 
+        "order_date": "2018-02-19T13:41:29", 
+        "order_events": null, 
+        "order_id": "JFX20180219-134129-978608F", 
+        "order_ref_id": "JRF20180219-224128-872177", 
+        "order_state": null, 
+        "order_type": "LIMIT", 
+        "outstanding_size": 0.002, 
+        "parent_order_id": "", 
+        "price": 1454545.0, 
+        "product_code": "FX_BTC_JPY", 
+        "reason": null, 
+        "side": "SELL", 
+        "size": 0.002, 
+        "time_in_force": null, 
+        "total_commission": 0.0
+    }
+]
+```
+### Request
+```JSON
+{
+    "account_id": "BF**-****-****-**", 
+    "lang": "ja", 
+    "product_code": "FX_BTC_JPY"
+}
+``
+
+## 自分の証拠金の状況
 ```
 https://lightning.bitflyer.jp/api/trade/getmyCollateral
 ```
@@ -929,71 +1099,6 @@ https://lightning.bitflyer.jp/api/trade/getmyCollateral
     "status": 0
 }
 ```
-## ティッカー情報
-```
-https://lightning.bitflyer.jp/api/trade/ticker?product_code=FX_BTC_JPY&offset_seconds=300&v=1
-```
-```JSON
-{
-    "board": null, 
-    "price_disparity": 0.0, 
-    "product_code": "FX_BTC_JPY", 
-    "sfd_range": 0.0, 
-    "tick_id": 9191093, 
-    "ticker": {
-        "LTP": 1300503.0, 
-        "best_ask": 1300503.0, 
-        "best_ask_size": 0.269, 
-        "best_bid": 1300300.0, 
-        "best_bid_size": 2.5, 
-        "health": null, 
-        "market_ask_volume": 0.0, 
-        "market_bid_volume": 0.0, 
-        "total_ask_depth": 7189.15069458, 
-        "total_bid_depth": 7676.85224735, 
-        "trade_initiated_side": null, 
-        "traded_vol": 0.0, 
-        "trading_state": "OPEN", 
-        "volume": 218089.43501179
-    }, 
-    "ticker_type": "UPDATE", 
-    "timestamp": "2018-02-19T13:34:33.727"
-}
-```
-
-
-## 自分の指値
-```
-https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
-```
-```JSON
-[
-    {
-        "OrderStateForGUI": null, 
-        "account_id": "BF**-****-****-**", 
-        "average_price": 0.0, 
-        "cancel_size": 0.0, 
-        "executed_size": 0.0, 
-        "expire_date": "0001-01-01T00:00:00", 
-        "max_commission": 0.0, 
-        "order_date": "2018-02-19T13:41:29", 
-        "order_events": null, 
-        "order_id": "JFX20180219-134129-978608F", 
-        "order_ref_id": "JRF20180219-224128-872177", 
-        "order_state": null, 
-        "order_type": "LIMIT", 
-        "outstanding_size": 0.002, 
-        "parent_order_id": "", 
-        "price": 1454545.0, 
-        "product_code": "FX_BTC_JPY", 
-        "reason": null, 
-        "side": "SELL", 
-        "size": 0.002, 
-        "time_in_force": null, 
-        "total_commission": 0.0
-    }
-]
-```
 ### Request
 ```JSON
 {
@@ -1001,103 +1106,7 @@ https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
     "lang": "ja", 
     "product_code": "FX_BTC_JPY"
 }
-```
-## 各通貨の価格
-```
-https://lightning.bitflyer.jp/api/market/prices?account_id=BF**-****-****-**&lang=ja&v=1
-```
-```JSON
-{
-    "data": [
-        {
-            "main_currency": "BTC", 
-            "product_code": "BTC_JPY", 
-            "rate": 1175239.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "BTC", 
-            "product_code": "FX_BTC_JPY", 
-            "rate": 1304028.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "ETH", 
-            "product_code": "ETH_BTC", 
-            "rate": 0.08635, 
-            "sub_currency": "BTC"
-        }, 
-        {
-            "main_currency": "BCH", 
-            "product_code": "BCH_BTC", 
-            "rate": 0.1395, 
-            "sub_currency": "BTC"
-        }, 
-        {
-            "main_currency": "BTC", 
-            "product_code": "BTC_USD", 
-            "rate": 10915.2, 
-            "sub_currency": "USD"
-        }, 
-        {
-            "main_currency": "BTC", 
-            "product_code": "BTC_EUR", 
-            "rate": 8886.34, 
-            "sub_currency": "EUR"
-        }, 
-        {
-            "main_currency": "BTC", 
-            "product_code": "BTCJPY23FEB2018", 
-            "rate": 1176730.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "BTC", 
-            "product_code": "BTCJPY02MAR2018", 
-            "rate": 1173000.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "ETH", 
-            "product_code": "ETH_JPY", 
-            "rate": 101481.88765, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "ETC", 
-            "product_code": "ETC_JPY", 
-            "rate": 3851.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "LTC", 
-            "product_code": "LTC_JPY", 
-            "rate": 24919.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "BCH", 
-            "product_code": "BCH_JPY", 
-            "rate": 170387.0, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "MONA", 
-            "product_code": "MONA_JPY", 
-            "rate": 677.341, 
-            "sub_currency": "JPY"
-        }, 
-        {
-            "main_currency": "LSK", 
-            "product_code": "LSK_JPY", 
-            "rate": 3419.0, 
-            "sub_currency": "JPY"
-        }
-    ], 
-    "error_message": null, 
-    "status": 0
-}
-```
+``
 
 ## 自分の資産
 ```
