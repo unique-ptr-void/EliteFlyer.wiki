@@ -1,0 +1,10 @@
+```URI
+wss://lightning.bitflyer.jp/signalr/connect?transport=webSockets
+&clientProtocol=1.5
+&account_id=BF10-8592-9354-63
+&token=R4QqNXa7Xyy1y995x9JAY3
+&products=FX_BTC_JPY%2Cheartbeat
+&connectionToken=bbzK0efKnj0hGwmHCwEc2Qf1fi34hq5tLRSn3GHLcunVEFQF8iW42GITM%2Fq9wNDQe504WIaLmHsbYiNwXfP%2Fhv%2Fi4aG6yNWFpbeukef%2Byj%2FBc%2BFu
+&connectionData=%5B%7B%22name%22%3A%22bfexhub%22%7D%5D
+&tid=1
+```
