@@ -399,7 +399,7 @@ api_session=***************************************;
 ai_session=*****|***********|***********.***
 ```
 
-## Request Payload (MARKET)
+## Request (MARKET)
 ```JSON
 {
     "account_id": "BF**-****-****-**", 
@@ -415,7 +415,7 @@ ai_session=*****|***********|***********.***
     "time_in_force": "GTC"
 }
 ```
-## Request Payload (LIMIT)
+## Request (LIMIT)
 ```JSON
 {
     "account_id": "BF**-****-****-**",
@@ -985,7 +985,14 @@ https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
     }
 ]
 ```
-
+### Request
+```JSON
+{
+    "account_id": "BF**-****-****-**", 
+    "lang": "ja", 
+    "product_code": "FX_BTC_JPY"
+}
+```
 ## 各通貨の価格
 ```
 https://lightning.bitflyer.jp/api/market/prices?account_id=BF**-****-****-**&lang=ja&v=1
@@ -1083,14 +1090,80 @@ https://lightning.bitflyer.jp/api/market/prices?account_id=BF**-****-****-**&lan
 }
 ```
 
+## 自分の資産
+```
+https://lightning.bitflyer.jp/api/trade/inventories
+```
+
+```JSON
+{
+    "data": {
+        "BCH": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "BTC": {
+            "amount": 8.09e-06, 
+            "available": 8.09e-06, 
+            "reserved": 0.0
+        }, 
+        "ETC": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "ETH": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "EUR": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "JPY": {
+            "amount": 200.0, 
+            "available": 200.0, 
+            "reserved": 0.0
+        }, 
+        "LSK": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "LTC": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "MONA": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }, 
+        "USD": {
+            "amount": 0.0, 
+            "available": 0.0, 
+            "reserved": 0.0
+        }
+    }, 
+    "error_message": null, 
+    "status": 0
+}
+```
+### Request
+```
+{
+    "account_id": "BF**-****-****-**", 
+    "lang": "ja"
+}
+```
+
 ## Ping(?)
 ```
 https://lightning.bitflyer.jp/signalr/ping?account_id=BF**-****-****-**&token=*******************&products=FX_BTC_JPY%2Cheartbeat&_=1519045562330
-```
-
-## 棚卸(?)
-```
-https://lightning.bitflyer.jp/api/trade/inventories
 ```
 
 ## エラー追跡(?)
