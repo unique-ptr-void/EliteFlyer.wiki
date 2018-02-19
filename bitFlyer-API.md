@@ -780,30 +780,6 @@ https://lightning.bitflyer.jp/api/trade/getchatreactions?count=25&v=1
     }
 ]
 ```
-## 手数料
-```
-https://lightning.bitflyer.jp/api/trade/getMyCommission
-```
-
-```
-{
-    "data": {
-        "commission_base": 0.0, 
-        "commission_rate": 0.0, 
-        "type": "FREE"
-    }, 
-    "error_message": null, 
-    "status": 0
-}
-```
-### Request
-```
-{
-    "account_id": "BF**-****-****-**", 
-    "lang": "ja", 
-    "product_code": "FX_BTC_JPY"
-}
-```
 
 ## ティッカー情報
 ```
@@ -1178,6 +1154,32 @@ https://lightning.bitflyer.jp/api/trade/inventories
     "lang": "ja"
 }
 ```
+
+## 自分の手数料
+```
+https://lightning.bitflyer.jp/api/trade/getMyCommission
+```
+
+```
+{
+    "data": {
+        "commission_base": 0.0, 
+        "commission_rate": 0.0, 
+        "type": "FREE"
+    }, 
+    "error_message": null, 
+    "status": 0
+}
+```
+### Request
+```
+{
+    "account_id": "BF**-****-****-**", 
+    "lang": "ja", 
+    "product_code": "FX_BTC_JPY"
+}
+```
+
 
 ## Ping(?)
 ```
