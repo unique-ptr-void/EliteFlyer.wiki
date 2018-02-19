@@ -978,7 +978,7 @@ https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
 ```
 https://lightning.bitflyer.jp/api/trade/getmyCollateral
 ```
-```
+```JSON
 {
     "data": {
         "average_price": 1300534.0, 
@@ -1106,7 +1106,7 @@ https://lightning.bitflyer.jp/api/trade/getmyCollateral
     "lang": "ja", 
     "product_code": "FX_BTC_JPY"
 }
-``
+```
 
 ## 自分の資産
 ```
