@@ -1081,6 +1081,11 @@ https://lightning.bitflyer.jp/api/market/prices?account_id=BF**-****-****-**&lan
 }
 ```
 
+## Ping(?)
+```
+https://lightning.bitflyer.jp/signalr/ping?account_id=BF**-****-****-**&token=*******************&products=FX_BTC_JPY%2Cheartbeat&_=1519045562330
+```
+
 ## 棚卸(?)
 ```
 https://lightning.bitflyer.jp/api/trade/inventories
