@@ -358,7 +358,7 @@ ai_session=*****|**************|************.***
 }
 ```
 
-## RESTでの情報送信
+# RESTでの情報送信
 ## URL(POST)
 ```
 https://lightning.bitflyer.jp/api/trade/sendorder
