@@ -9,7 +9,7 @@ transport:webSockets
 groupsToken:**********************************
 messageId:s-0,16A60100D
 clientProtocol:1.5
-account_id:BF10-8592-9354-63
+account_id:BF**-****-****-**
 token:****************************
 products:FX_BTC_JPY,heartbeat
 connectionToken:************************
@@ -959,7 +959,7 @@ https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
 [
     {
         "OrderStateForGUI": null, 
-        "account_id": "BF10-8592-9354-63", 
+        "account_id": "BF**-****-****-**", 
         "average_price": 0.0, 
         "cancel_size": 0.0, 
         "executed_size": 0.0, 
