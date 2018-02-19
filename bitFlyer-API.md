@@ -1161,7 +1161,7 @@ https://lightning.bitflyer.jp/api/trade/inventories
 }
 ```
 ### Request
-```
+```JSON
 {
     "account_id": "BF**-****-****-**", 
     "lang": "ja"
