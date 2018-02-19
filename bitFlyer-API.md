@@ -948,7 +948,7 @@ https://lightning.bitflyer.jp/api/trade/getMyBoardOrders
     "lang": "ja", 
     "product_code": "FX_BTC_JPY"
 }
-``
+```
 
 ## 自分の証拠金の状況
 ```
