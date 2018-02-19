@@ -1,3 +1,4 @@
+# WebSocketでの情報受信
 ## URI
 ```
 wss://lightning.bitflyer.jp/signalr/connect
@@ -352,5 +353,79 @@ ai_session=*****|**************|************.***
             "M": "ReceiveOrderUpdates"
         }
     ]
+}
+```
+
+## RESTでの情報送信
+## URL(POST)
+```
+https://lightning.bitflyer.jp/api/trade/sendorder
+```
+
+## Request Headers
+```JSON
+accept:*/*
+accept-encoding:gzip, deflate, br
+accept-language:ja,en-US;q=0.9,en;q=0.8
+content-length:245
+content-type:application/json; charset=utf-8
+origin:https://lightning.bitflyer.jp
+referer:https://lightning.bitflyer.jp/trade
+user-agent:Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.132 Safari/537.36
+x-requested-with:XMLHttpRequest
+cookie:visid_incap_502904=***************************************;
+ai_user=Z4XGe|2017-09-16T09:45:53.047Z;
+visid_incap_471748=***************************************;
+__cfduid=***************************************;
+visid_incap_259540=***************************************;
+region=JP;
+_ga=GA1.2.96876300.1505555153;
+_ga=GA1.3.96876300.1505555153;
+_tdim=******-****-*****-******;
+important_notice_1=true;
+visid_incap_466010=***************************************;
+important_notice_2=true;
+important_notice_3=true;
+important_notice_4=true;
+_gid=GA1.3.1863002037.1518422514;
+_gid=GA1.2.1863002037.1518422514;
+language=ja-JP;
+__RequestVerificationToken=***************************************;
+ASP.NET_SessionId=******************;
+history_id=*******-****-****-****-************;
+api_session=***************************************;
+ai_session=*****|***********|***********.***
+```
+
+## Request Payload (MARKET)
+```JSON
+{
+    "account_id": "BF**-****-****-**", 
+    "is_check": false, 
+    "lang": "ja", 
+    "minuteToExpire": 43200, 
+    "ord_type": "MARKET", 
+    "order_ref_id": "JRF20180219-220623-596572", 
+    "price": 0, 
+    "product_code": "FX_BTC_JPY", 
+    "side": "BUY", 
+    "size": 0.00114514, 
+    "time_in_force": "GTC"
+}
+```
+## Request Payload (LIMIT)
+```JSON
+{
+    "account_id": "BF**-****-****-**",
+    "is_check": false, 
+    "lang": "ja", 
+    "minuteToExpire": 43200, 
+    "ord_type": "LIMIT", 
+    "order_ref_id": "JRF20180219-221246-942785", 
+    "price": 1314159, 
+    "product_code": "FX_BTC_JPY", 
+    "side": "BUY", 
+    "size": 0.00724545, 
+    "time_in_force": "GTC"
 }
 ```
