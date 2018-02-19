@@ -794,7 +794,14 @@ https://lightning.bitflyer.jp/api/trade/getMyCommission
     "status": 0
 }
 ```
-
+### Request
+```
+{
+    "account_id": "BF**-****-****-**", 
+    "lang": "ja", 
+    "product_code": "FX_BTC_JPY"
+}
+```
 ## 証拠金状況
 ```
 https://lightning.bitflyer.jp/api/trade/getmyCollateral
